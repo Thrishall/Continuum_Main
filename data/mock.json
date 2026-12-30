@@ -1,0 +1,2166 @@
+{
+ "accounts": [
+  {
+   "id": "A001",
+   "borrower_name": "Test Borrower 1",
+   "phone": "TEST-0001",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A002",
+   "borrower_name": "Test Borrower 2",
+   "phone": "TEST-0002",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A003",
+   "borrower_name": "Test Borrower 3",
+   "phone": "TEST-0003",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A004",
+   "borrower_name": "Test Borrower 4",
+   "phone": "TEST-0004",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A005",
+   "borrower_name": "Test Borrower 5",
+   "phone": "TEST-0005",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A006",
+   "borrower_name": "Test Borrower 6",
+   "phone": "TEST-0006",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A007",
+   "borrower_name": "Test Borrower 7",
+   "phone": "TEST-0007",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A008",
+   "borrower_name": "Test Borrower 8",
+   "phone": "TEST-0008",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A009",
+   "borrower_name": "Test Borrower 9",
+   "phone": "TEST-0009",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A010",
+   "borrower_name": "Test Borrower 10",
+   "phone": "TEST-0010",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A011",
+   "borrower_name": "Test Borrower 11",
+   "phone": "TEST-0011",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A012",
+   "borrower_name": "Test Borrower 12",
+   "phone": "TEST-0012",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A013",
+   "borrower_name": "Test Borrower 13",
+   "phone": "TEST-0013",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A014",
+   "borrower_name": "Test Borrower 14",
+   "phone": "TEST-0014",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A015",
+   "borrower_name": "Test Borrower 15",
+   "phone": "TEST-0015",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A016",
+   "borrower_name": "Test Borrower 16",
+   "phone": "TEST-0016",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A017",
+   "borrower_name": "Test Borrower 17",
+   "phone": "TEST-0017",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A018",
+   "borrower_name": "Test Borrower 18",
+   "phone": "TEST-0018",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A019",
+   "borrower_name": "Test Borrower 19",
+   "phone": "TEST-0019",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A020",
+   "borrower_name": "Test Borrower 20",
+   "phone": "TEST-0020",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A021",
+   "borrower_name": "Test Borrower 21",
+   "phone": "TEST-0021",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A022",
+   "borrower_name": "Test Borrower 22",
+   "phone": "TEST-0022",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A023",
+   "borrower_name": "Test Borrower 23",
+   "phone": "TEST-0023",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A024",
+   "borrower_name": "Test Borrower 24",
+   "phone": "TEST-0024",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A025",
+   "borrower_name": "Test Borrower 25",
+   "phone": "TEST-0025",
+   "contact_opt_out": true,
+   "marketing_consent": true
+  },
+  {
+   "id": "A026",
+   "borrower_name": "Test Borrower 26",
+   "phone": "TEST-0026",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A027",
+   "borrower_name": "Test Borrower 27",
+   "phone": "TEST-0027",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A028",
+   "borrower_name": "Test Borrower 28",
+   "phone": "TEST-0028",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A029",
+   "borrower_name": "Test Borrower 29",
+   "phone": "TEST-0029",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A030",
+   "borrower_name": "Test Borrower 30",
+   "phone": "TEST-0030",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A031",
+   "borrower_name": "Test Borrower 31",
+   "phone": "TEST-0031",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A032",
+   "borrower_name": "Test Borrower 32",
+   "phone": "TEST-0032",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A033",
+   "borrower_name": "Test Borrower 33",
+   "phone": "TEST-0033",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A034",
+   "borrower_name": "Test Borrower 34",
+   "phone": "TEST-0034",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A035",
+   "borrower_name": "Test Borrower 35",
+   "phone": "TEST-0035",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A036",
+   "borrower_name": "Test Borrower 36",
+   "phone": "TEST-0036",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A037",
+   "borrower_name": "Test Borrower 37",
+   "phone": "TEST-0037",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A038",
+   "borrower_name": "Test Borrower 38",
+   "phone": "TEST-0038",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A039",
+   "borrower_name": "Test Borrower 39",
+   "phone": "TEST-0039",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A040",
+   "borrower_name": "Test Borrower 40",
+   "phone": "TEST-0040",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A041",
+   "borrower_name": "Test Borrower 41",
+   "phone": "TEST-0041",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A042",
+   "borrower_name": "Test Borrower 42",
+   "phone": "TEST-0042",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A043",
+   "borrower_name": "Test Borrower 43",
+   "phone": "TEST-0043",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A044",
+   "borrower_name": "Test Borrower 44",
+   "phone": "TEST-0044",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A045",
+   "borrower_name": "Test Borrower 45",
+   "phone": "TEST-0045",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A046",
+   "borrower_name": "Test Borrower 46",
+   "phone": "TEST-0046",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A047",
+   "borrower_name": "Test Borrower 47",
+   "phone": "TEST-0047",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A048",
+   "borrower_name": "Test Borrower 48",
+   "phone": "TEST-0048",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A049",
+   "borrower_name": "Test Borrower 49",
+   "phone": "TEST-0049",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A050",
+   "borrower_name": "Test Borrower 50",
+   "phone": "TEST-0050",
+   "contact_opt_out": true,
+   "marketing_consent": false
+  },
+  {
+   "id": "A051",
+   "borrower_name": "Test Borrower 51",
+   "phone": "TEST-0051",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A052",
+   "borrower_name": "Test Borrower 52",
+   "phone": "TEST-0052",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A053",
+   "borrower_name": "Test Borrower 53",
+   "phone": "TEST-0053",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A054",
+   "borrower_name": "Test Borrower 54",
+   "phone": "TEST-0054",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A055",
+   "borrower_name": "Test Borrower 55",
+   "phone": "TEST-0055",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A056",
+   "borrower_name": "Test Borrower 56",
+   "phone": "TEST-0056",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A057",
+   "borrower_name": "Test Borrower 57",
+   "phone": "TEST-0057",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A058",
+   "borrower_name": "Test Borrower 58",
+   "phone": "TEST-0058",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A059",
+   "borrower_name": "Test Borrower 59",
+   "phone": "TEST-0059",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A060",
+   "borrower_name": "Test Borrower 60",
+   "phone": "TEST-0060",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A061",
+   "borrower_name": "Test Borrower 61",
+   "phone": "TEST-0061",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A062",
+   "borrower_name": "Test Borrower 62",
+   "phone": "TEST-0062",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A063",
+   "borrower_name": "Test Borrower 63",
+   "phone": "TEST-0063",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A064",
+   "borrower_name": "Test Borrower 64",
+   "phone": "TEST-0064",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A065",
+   "borrower_name": "Test Borrower 65",
+   "phone": "TEST-0065",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A066",
+   "borrower_name": "Test Borrower 66",
+   "phone": "TEST-0066",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A067",
+   "borrower_name": "Test Borrower 67",
+   "phone": "TEST-0067",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A068",
+   "borrower_name": "Test Borrower 68",
+   "phone": "TEST-0068",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A069",
+   "borrower_name": "Test Borrower 69",
+   "phone": "TEST-0069",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A070",
+   "borrower_name": "Test Borrower 70",
+   "phone": "TEST-0070",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A071",
+   "borrower_name": "Test Borrower 71",
+   "phone": "TEST-0071",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A072",
+   "borrower_name": "Test Borrower 72",
+   "phone": "TEST-0072",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A073",
+   "borrower_name": "Test Borrower 73",
+   "phone": "TEST-0073",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A074",
+   "borrower_name": "Test Borrower 74",
+   "phone": "TEST-0074",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A075",
+   "borrower_name": "Test Borrower 75",
+   "phone": "TEST-0075",
+   "contact_opt_out": true,
+   "marketing_consent": true
+  },
+  {
+   "id": "A076",
+   "borrower_name": "Test Borrower 76",
+   "phone": "TEST-0076",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A077",
+   "borrower_name": "Test Borrower 77",
+   "phone": "TEST-0077",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A078",
+   "borrower_name": "Test Borrower 78",
+   "phone": "TEST-0078",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A079",
+   "borrower_name": "Test Borrower 79",
+   "phone": "TEST-0079",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A080",
+   "borrower_name": "Test Borrower 80",
+   "phone": "TEST-0080",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A081",
+   "borrower_name": "Test Borrower 81",
+   "phone": "TEST-0081",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A082",
+   "borrower_name": "Test Borrower 82",
+   "phone": "TEST-0082",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A083",
+   "borrower_name": "Test Borrower 83",
+   "phone": "TEST-0083",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A084",
+   "borrower_name": "Test Borrower 84",
+   "phone": "TEST-0084",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A085",
+   "borrower_name": "Test Borrower 85",
+   "phone": "TEST-0085",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A086",
+   "borrower_name": "Test Borrower 86",
+   "phone": "TEST-0086",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A087",
+   "borrower_name": "Test Borrower 87",
+   "phone": "TEST-0087",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A088",
+   "borrower_name": "Test Borrower 88",
+   "phone": "TEST-0088",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A089",
+   "borrower_name": "Test Borrower 89",
+   "phone": "TEST-0089",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A090",
+   "borrower_name": "Test Borrower 90",
+   "phone": "TEST-0090",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A091",
+   "borrower_name": "Test Borrower 91",
+   "phone": "TEST-0091",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A092",
+   "borrower_name": "Test Borrower 92",
+   "phone": "TEST-0092",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A093",
+   "borrower_name": "Test Borrower 93",
+   "phone": "TEST-0093",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A094",
+   "borrower_name": "Test Borrower 94",
+   "phone": "TEST-0094",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A095",
+   "borrower_name": "Test Borrower 95",
+   "phone": "TEST-0095",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A096",
+   "borrower_name": "Test Borrower 96",
+   "phone": "TEST-0096",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A097",
+   "borrower_name": "Test Borrower 97",
+   "phone": "TEST-0097",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A098",
+   "borrower_name": "Test Borrower 98",
+   "phone": "TEST-0098",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A099",
+   "borrower_name": "Test Borrower 99",
+   "phone": "TEST-0099",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A100",
+   "borrower_name": "Test Borrower 100",
+   "phone": "TEST-0100",
+   "contact_opt_out": true,
+   "marketing_consent": false
+  },
+  {
+   "id": "A101",
+   "borrower_name": "Test Borrower 101",
+   "phone": "TEST-0101",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A102",
+   "borrower_name": "Test Borrower 102",
+   "phone": "TEST-0102",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A103",
+   "borrower_name": "Test Borrower 103",
+   "phone": "TEST-0103",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A104",
+   "borrower_name": "Test Borrower 104",
+   "phone": "TEST-0104",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A105",
+   "borrower_name": "Test Borrower 105",
+   "phone": "TEST-0105",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A106",
+   "borrower_name": "Test Borrower 106",
+   "phone": "TEST-0106",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A107",
+   "borrower_name": "Test Borrower 107",
+   "phone": "TEST-0107",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A108",
+   "borrower_name": "Test Borrower 108",
+   "phone": "TEST-0108",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A109",
+   "borrower_name": "Test Borrower 109",
+   "phone": "TEST-0109",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A110",
+   "borrower_name": "Test Borrower 110",
+   "phone": "TEST-0110",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A111",
+   "borrower_name": "Test Borrower 111",
+   "phone": "TEST-0111",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A112",
+   "borrower_name": "Test Borrower 112",
+   "phone": "TEST-0112",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A113",
+   "borrower_name": "Test Borrower 113",
+   "phone": "TEST-0113",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A114",
+   "borrower_name": "Test Borrower 114",
+   "phone": "TEST-0114",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A115",
+   "borrower_name": "Test Borrower 115",
+   "phone": "TEST-0115",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A116",
+   "borrower_name": "Test Borrower 116",
+   "phone": "TEST-0116",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A117",
+   "borrower_name": "Test Borrower 117",
+   "phone": "TEST-0117",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A118",
+   "borrower_name": "Test Borrower 118",
+   "phone": "TEST-0118",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  },
+  {
+   "id": "A119",
+   "borrower_name": "Test Borrower 119",
+   "phone": "TEST-0119",
+   "contact_opt_out": false,
+   "marketing_consent": true
+  },
+  {
+   "id": "A120",
+   "borrower_name": "Test Borrower 120",
+   "phone": "TEST-0120",
+   "contact_opt_out": false,
+   "marketing_consent": false
+  }
+ ],
+ "loans": [
+  {
+   "id": "L001",
+   "account_id": "A001",
+   "emi_paise": 610000,
+   "due_date": "2027-01-02T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 1,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L002",
+   "account_id": "A002",
+   "emi_paise": 390000,
+   "due_date": "2027-01-03T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L003",
+   "account_id": "A003",
+   "emi_paise": 700000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L004",
+   "account_id": "A004",
+   "emi_paise": 1030000,
+   "due_date": "2027-01-05T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L005",
+   "account_id": "A005",
+   "emi_paise": 260000,
+   "due_date": "2027-01-06T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L006",
+   "account_id": "A006",
+   "emi_paise": 290000,
+   "due_date": "2027-01-07T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L007",
+   "account_id": "A007",
+   "emi_paise": 880000,
+   "due_date": "2027-01-08T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 1,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L008",
+   "account_id": "A008",
+   "emi_paise": 320000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L009",
+   "account_id": "A009",
+   "emi_paise": 660000,
+   "due_date": "2027-01-10T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L010",
+   "account_id": "A010",
+   "emi_paise": 940000,
+   "due_date": "2027-01-11T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L011",
+   "account_id": "A011",
+   "emi_paise": 270000,
+   "due_date": "2027-01-12T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L012",
+   "account_id": "A012",
+   "emi_paise": 840000,
+   "due_date": "2027-01-13T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L013",
+   "account_id": "A013",
+   "emi_paise": 470000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L014",
+   "account_id": "A014",
+   "emi_paise": 240000,
+   "due_date": "2027-01-15T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L015",
+   "account_id": "A015",
+   "emi_paise": 310000,
+   "due_date": "2027-01-16T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L016",
+   "account_id": "A016",
+   "emi_paise": 750000,
+   "due_date": "2027-01-17T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L017",
+   "account_id": "A017",
+   "emi_paise": 730000,
+   "due_date": "2027-01-18T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L018",
+   "account_id": "A018",
+   "emi_paise": 280000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L019",
+   "account_id": "A019",
+   "emi_paise": 500000,
+   "due_date": "2027-01-20T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L020",
+   "account_id": "A020",
+   "emi_paise": 310000,
+   "due_date": "2027-01-21T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L021",
+   "account_id": "A021",
+   "emi_paise": 900000,
+   "due_date": "2027-01-22T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L022",
+   "account_id": "A022",
+   "emi_paise": 740000,
+   "due_date": "2027-01-23T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L023",
+   "account_id": "A023",
+   "emi_paise": 270000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L024",
+   "account_id": "A024",
+   "emi_paise": 920000,
+   "due_date": "2027-01-25T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L025",
+   "account_id": "A025",
+   "emi_paise": 350000,
+   "due_date": "2027-01-26T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L026",
+   "account_id": "A026",
+   "emi_paise": 480000,
+   "due_date": "2027-01-27T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L027",
+   "account_id": "A027",
+   "emi_paise": 1000000,
+   "due_date": "2027-01-28T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L028",
+   "account_id": "A028",
+   "emi_paise": 1000000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L029",
+   "account_id": "A029",
+   "emi_paise": 940000,
+   "due_date": "2027-01-02T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L030",
+   "account_id": "A030",
+   "emi_paise": 270000,
+   "due_date": "2027-01-03T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L031",
+   "account_id": "A031",
+   "emi_paise": 930000,
+   "due_date": "2027-01-04T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L032",
+   "account_id": "A032",
+   "emi_paise": 940000,
+   "due_date": "2027-01-05T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L033",
+   "account_id": "A033",
+   "emi_paise": 700000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L034",
+   "account_id": "A034",
+   "emi_paise": 260000,
+   "due_date": "2027-01-07T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L035",
+   "account_id": "A035",
+   "emi_paise": 480000,
+   "due_date": "2027-01-08T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L036",
+   "account_id": "A036",
+   "emi_paise": 250000,
+   "due_date": "2027-01-09T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L037",
+   "account_id": "A037",
+   "emi_paise": 910000,
+   "due_date": "2027-01-10T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L038",
+   "account_id": "A038",
+   "emi_paise": 370000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L039",
+   "account_id": "A039",
+   "emi_paise": 570000,
+   "due_date": "2027-01-12T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L040",
+   "account_id": "A040",
+   "emi_paise": 730000,
+   "due_date": "2027-01-13T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L041",
+   "account_id": "A041",
+   "emi_paise": 380000,
+   "due_date": "2027-01-14T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L042",
+   "account_id": "A042",
+   "emi_paise": 890000,
+   "due_date": "2027-01-15T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L043",
+   "account_id": "A043",
+   "emi_paise": 350000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L044",
+   "account_id": "A044",
+   "emi_paise": 930000,
+   "due_date": "2027-01-17T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L045",
+   "account_id": "A045",
+   "emi_paise": 590000,
+   "due_date": "2027-01-18T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L046",
+   "account_id": "A046",
+   "emi_paise": 910000,
+   "due_date": "2027-01-19T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L047",
+   "account_id": "A047",
+   "emi_paise": 1070000,
+   "due_date": "2027-01-20T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L048",
+   "account_id": "A048",
+   "emi_paise": 430000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L049",
+   "account_id": "A049",
+   "emi_paise": 330000,
+   "due_date": "2027-01-22T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L050",
+   "account_id": "A050",
+   "emi_paise": 940000,
+   "due_date": "2027-01-23T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L051",
+   "account_id": "A051",
+   "emi_paise": 930000,
+   "due_date": "2027-01-24T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L052",
+   "account_id": "A052",
+   "emi_paise": 1010000,
+   "due_date": "2027-01-25T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L053",
+   "account_id": "A053",
+   "emi_paise": 440000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L054",
+   "account_id": "A054",
+   "emi_paise": 670000,
+   "due_date": "2027-01-27T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L055",
+   "account_id": "A055",
+   "emi_paise": 320000,
+   "due_date": "2027-01-28T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L056",
+   "account_id": "A056",
+   "emi_paise": 900000,
+   "due_date": "2027-01-01T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L057",
+   "account_id": "A057",
+   "emi_paise": 1110000,
+   "due_date": "2027-01-02T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L058",
+   "account_id": "A058",
+   "emi_paise": 280000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L059",
+   "account_id": "A059",
+   "emi_paise": 920000,
+   "due_date": "2027-01-04T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L060",
+   "account_id": "A060",
+   "emi_paise": 270000,
+   "due_date": "2027-01-05T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L061",
+   "account_id": "A061",
+   "emi_paise": 990000,
+   "due_date": "2027-01-06T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L062",
+   "account_id": "A062",
+   "emi_paise": 460000,
+   "due_date": "2027-01-07T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L063",
+   "account_id": "A063",
+   "emi_paise": 830000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L064",
+   "account_id": "A064",
+   "emi_paise": 1070000,
+   "due_date": "2027-01-09T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L065",
+   "account_id": "A065",
+   "emi_paise": 880000,
+   "due_date": "2027-01-10T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L066",
+   "account_id": "A066",
+   "emi_paise": 740000,
+   "due_date": "2027-01-11T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L067",
+   "account_id": "A067",
+   "emi_paise": 1190000,
+   "due_date": "2027-01-12T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L068",
+   "account_id": "A068",
+   "emi_paise": 600000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L069",
+   "account_id": "A069",
+   "emi_paise": 790000,
+   "due_date": "2027-01-14T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L070",
+   "account_id": "A070",
+   "emi_paise": 940000,
+   "due_date": "2027-01-15T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L071",
+   "account_id": "A071",
+   "emi_paise": 780000,
+   "due_date": "2027-01-16T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L072",
+   "account_id": "A072",
+   "emi_paise": 660000,
+   "due_date": "2027-01-17T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L073",
+   "account_id": "A073",
+   "emi_paise": 580000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L074",
+   "account_id": "A074",
+   "emi_paise": 510000,
+   "due_date": "2027-01-19T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L075",
+   "account_id": "A075",
+   "emi_paise": 430000,
+   "due_date": "2027-01-20T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L076",
+   "account_id": "A076",
+   "emi_paise": 1090000,
+   "due_date": "2027-01-21T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L077",
+   "account_id": "A077",
+   "emi_paise": 1190000,
+   "due_date": "2027-01-22T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L078",
+   "account_id": "A078",
+   "emi_paise": 510000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L079",
+   "account_id": "A079",
+   "emi_paise": 300000,
+   "due_date": "2027-01-24T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L080",
+   "account_id": "A080",
+   "emi_paise": 930000,
+   "due_date": "2027-01-25T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L081",
+   "account_id": "A081",
+   "emi_paise": 580000,
+   "due_date": "2027-01-26T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L082",
+   "account_id": "A082",
+   "emi_paise": 870000,
+   "due_date": "2027-01-27T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L083",
+   "account_id": "A083",
+   "emi_paise": 830000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L084",
+   "account_id": "A084",
+   "emi_paise": 630000,
+   "due_date": "2027-01-01T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L085",
+   "account_id": "A085",
+   "emi_paise": 1130000,
+   "due_date": "2027-01-02T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L086",
+   "account_id": "A086",
+   "emi_paise": 770000,
+   "due_date": "2027-01-03T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L087",
+   "account_id": "A087",
+   "emi_paise": 560000,
+   "due_date": "2027-01-04T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L088",
+   "account_id": "A088",
+   "emi_paise": 970000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L089",
+   "account_id": "A089",
+   "emi_paise": 290000,
+   "due_date": "2027-01-06T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L090",
+   "account_id": "A090",
+   "emi_paise": 350000,
+   "due_date": "2027-01-07T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L091",
+   "account_id": "A091",
+   "emi_paise": 850000,
+   "due_date": "2027-01-08T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L092",
+   "account_id": "A092",
+   "emi_paise": 730000,
+   "due_date": "2027-01-09T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L093",
+   "account_id": "A093",
+   "emi_paise": 410000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L094",
+   "account_id": "A094",
+   "emi_paise": 1160000,
+   "due_date": "2027-01-11T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L095",
+   "account_id": "A095",
+   "emi_paise": 630000,
+   "due_date": "2027-01-12T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L096",
+   "account_id": "A096",
+   "emi_paise": 390000,
+   "due_date": "2027-01-13T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L097",
+   "account_id": "A097",
+   "emi_paise": 820000,
+   "due_date": "2027-01-14T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L098",
+   "account_id": "A098",
+   "emi_paise": 730000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L099",
+   "account_id": "A099",
+   "emi_paise": 250000,
+   "due_date": "2027-01-16T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L100",
+   "account_id": "A100",
+   "emi_paise": 1050000,
+   "due_date": "2027-01-17T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L101",
+   "account_id": "A101",
+   "emi_paise": 290000,
+   "due_date": "2027-01-18T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L102",
+   "account_id": "A102",
+   "emi_paise": 1170000,
+   "due_date": "2027-01-19T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L103",
+   "account_id": "A103",
+   "emi_paise": 910000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L104",
+   "account_id": "A104",
+   "emi_paise": 930000,
+   "due_date": "2027-01-21T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L105",
+   "account_id": "A105",
+   "emi_paise": 600000,
+   "due_date": "2027-01-22T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L106",
+   "account_id": "A106",
+   "emi_paise": 630000,
+   "due_date": "2027-01-23T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L107",
+   "account_id": "A107",
+   "emi_paise": 1080000,
+   "due_date": "2027-01-24T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L108",
+   "account_id": "A108",
+   "emi_paise": 640000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L109",
+   "account_id": "A109",
+   "emi_paise": 960000,
+   "due_date": "2027-01-26T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L110",
+   "account_id": "A110",
+   "emi_paise": 830000,
+   "due_date": "2027-01-27T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L111",
+   "account_id": "A111",
+   "emi_paise": 940000,
+   "due_date": "2027-01-28T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L112",
+   "account_id": "A112",
+   "emi_paise": 780000,
+   "due_date": "2027-01-01T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L113",
+   "account_id": "A113",
+   "emi_paise": 280000,
+   "due_date": "2026-12-21T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L114",
+   "account_id": "A114",
+   "emi_paise": 310000,
+   "due_date": "2027-01-03T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L115",
+   "account_id": "A115",
+   "emi_paise": 540000,
+   "due_date": "2027-01-04T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L116",
+   "account_id": "A116",
+   "emi_paise": 800000,
+   "due_date": "2027-01-05T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  },
+  {
+   "id": "L117",
+   "account_id": "A117",
+   "emi_paise": 1090000,
+   "due_date": "2027-01-06T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L118",
+   "account_id": "A118",
+   "emi_paise": 1050000,
+   "due_date": "2026-12-26T00:00:00+05:30",
+   "state": "early_dpd",
+   "reason": "missed",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 1
+  },
+  {
+   "id": "L119",
+   "account_id": "A119",
+   "emi_paise": 280000,
+   "due_date": "2027-01-08T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 8,
+   "late_payments": 0
+  },
+  {
+   "id": "L120",
+   "account_id": "A120",
+   "emi_paise": 270000,
+   "due_date": "2027-01-09T00:00:00+05:30",
+   "state": "live",
+   "reason": "",
+   "remaining_emis": 12,
+   "on_time_payments": 2,
+   "late_payments": 0
+  }
+ ]
+}

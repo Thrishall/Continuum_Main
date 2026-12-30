@@ -1,0 +1,5 @@
+.git
+.env*
+data/state.json
+data/.state-*
+docs
