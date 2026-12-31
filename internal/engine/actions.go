@@ -128,6 +128,8 @@ func (e *Engine) results(only map[string]bool, mark int, already map[string]bool
 			r.Outcome, r.Detail = "already_sent", "this year's statement notice was already sent"
 		} else if m, ok := waiting[l.ID]; ok {
 			r.Outcome, r.Detail = m.Status, m.Action+": "+m.Note
+		} else if l.DoNotContact || e.d.Accounts[e.accts[l.AccountID]].ContactOptOut {
+			r.Outcome, r.Detail = "on_hold", "the borrower has opted out of contact"
 		} else if l.Disputed {
 			r.Outcome, r.Detail = "on_hold", "a dispute is open, so follow-up is paused"
 		} else if l.State == domain.PTPActive {

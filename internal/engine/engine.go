@@ -431,9 +431,16 @@ func (e *Engine) cycle(only map[string]bool) error {
 			reminder := m.Kind == domain.Collection || (m.Kind == domain.Service && m.Action != "statement")
 			return seen && m.Status == domain.Blocked && reminder && m.Key != key
 		})
-		// A blocked statement notice gets another try each cycle.
+		// A blocked statement notice gets another try, but never uses up the
+		// day's message while a repayment reminder is waiting to go out.
+		waiting := map[string]bool{}
+		for _, m := range e.d.Messages {
+			if m.Status == domain.Pending && m.Key == current[m.LoanID] {
+				waiting[m.LoanID] = true
+			}
+		}
 		for i, m := range e.d.Messages {
-			if _, seen := current[m.LoanID]; seen && m.Status == domain.Blocked && m.Action == "statement" {
+			if _, seen := current[m.LoanID]; seen && !waiting[m.LoanID] && m.Status == domain.Blocked && m.Action == "statement" {
 				e.d.Messages[i].Status = domain.Pending
 			}
 		}

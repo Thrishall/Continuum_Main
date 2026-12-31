@@ -235,6 +235,21 @@ func TestBlockedOfferIsNotMarkedAsMade(t *testing.T) {
 	}
 }
 
+func TestStatementDoesNotDisplaceReminder(t *testing.T) {
+	d := data()
+	d.Accounts[0].MarketingConsent = false
+	d.Loans[0].State, d.Loans[0].DueDate = domain.EarlyDPD, start.Add(-72*time.Hour)
+	e := New(d, &channel.Mock{}, "", Options{Demo: true})
+	ok(t, e.Run())
+	_, err := e.Act(ActStatement, []string{"L1"}, "admin") // blocked: one message a day
+	ok(t, err)
+	ok(t, e.Advance(24*time.Hour))
+	last := e.d.Messages[len(e.d.Messages)-1]
+	if last.Action != "missed_reminder" || last.Status != domain.Sent {
+		t.Fatalf("%+v", e.d.Messages)
+	}
+}
+
 // Random events, clocks and rules must never break the contact limits.
 func TestRandomRunsKeepLimits(t *testing.T) {
 	raw, err := os.ReadFile("../../data/mock.json")

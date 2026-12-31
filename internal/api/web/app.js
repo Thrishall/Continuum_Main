@@ -268,7 +268,7 @@ const screens = {
         h("tbody", {}, rows.map(l => {
           const tr = h("tr", { class: picked.has(l.id) ? "sel" : "" }, canWrite() && h("td", {}, h("input", { type: "checkbox", checked: picked.has(l.id), "aria-label": "Select " + l.id, onchange: e => { e.target.checked ? picked.add(l.id) : picked.delete(l.id); draw(); bulkBar(); } })),
             h("td", {}, loanLink(l.id), h("span", { class: "sub" }, l.name)), h("td", {}, stateBadge(l.state)), h("td", {}, nextText(l)), h("td", {}, rupees(l.emi_paise)),
-            h("td", { class: "nowrap" }, date(l.due_date), h("span", { class: "sub" }, dueText(l))), h("td", { class: "nowrap" }, reminderText(l)));
+            h("td", { class: "nowrap" }, l.state === "closed" ? "None" : date(l.due_date), h("span", { class: "sub" }, dueText(l))), h("td", { class: "nowrap" }, reminderText(l)));
           return tr;
         })))) : empty("No loans match. Clear the search or choose another stage."),
         h("div", { class: "pager" }, h("span", {}, plural(list.length, "loan")), h("span", { class: "actions" },
@@ -294,7 +294,7 @@ const screens = {
       ahead && h("p", { class: "notice" }, "This loan’s demo date is " + date(l.date) + ", " + plural(l.days_ahead, "day") + " ahead of the other loans."),
       l.escalate && h("p", { class: "notice" }, "Needs a person: " + l.escalate + "."),
       h("section", { class: "card" }, journey(l.state)),
-      stats([["EMI", rupees(l.emi_paise)], ["Balance on this EMI", rupees(l.emi_paise - (l.paid_paise || 0))], ["Due date" + (dueText(l) ? " · " + dueText(l) : ""), date(l.due_date)], ["EMIs left", l.remaining_emis], ["Collected here", rupees(l.collected_paise)]]),
+      stats([["EMI", rupees(l.emi_paise)], ["Balance on this EMI", l.state === "closed" ? "None" : rupees(l.emi_paise - (l.paid_paise || 0))], ["Due date" + (dueText(l) ? " · " + dueText(l) : ""), l.state === "closed" ? "None" : date(l.due_date)], ["EMIs left", l.remaining_emis], ["Collected here", rupees(l.collected_paise)]]),
       h("div", { class: "two" },
         card("Record an event", null, h("div", { class: "pad actions" }, !canWrite() ? h("p", { class: "muted" }, "Your role can view only.") : allowed.length ? allowed.map(t => button(EVENT[t] || t, () => sendEvent(l, t), t === "contact_opt_out" ? "danger" : "")) : h("p", { class: "muted" }, "No event can be recorded now."))),
         card("Due-date reminder", isAdmin() && l.state !== "closed" ? button(own.length ? "Edit its rule" : "Set a rule for this loan", () => own.length ? ruleForm(own[0]) : ruleForm(null, [l.id]), "link") : null,
