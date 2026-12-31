@@ -25,15 +25,16 @@ func Evaluate(kind domain.Kind, a domain.Account, l domain.Loan, history []domai
 	add := func(name string, ok bool, detail string) {
 		out = append(out, domain.Rule{Name: name, Passed: ok, Detail: detail})
 	}
-	add("do_not_contact", !a.ContactOptOut && !l.DoNotContact, "borrower has not opted out")
+	optedOut := a.ContactOptOut || l.DoNotContact
+	add("do_not_contact", !optedOut, pick(optedOut, "borrower has opted out", "borrower has not opted out"))
 	if kind == domain.Receipt {
 		return out
 	}
 	if kind != domain.Service {
-		add("open_dispute", !l.Disputed, "no dispute is open")
+		add("open_dispute", !l.Disputed, pick(l.Disputed, "a dispute is open", "no dispute is open"))
 	}
 	if kind == domain.Marketing {
-		add("no_marketing_consent", a.MarketingConsent, "marketing consent recorded")
+		add("no_marketing_consent", a.MarketingConsent, pick(a.MarketingConsent, "marketing consent recorded", "no marketing consent recorded"))
 	}
 	h := now.In(IST).Hour()
 	add("outside_contact_hours", h >= StartHour && h < EndHour, fmt.Sprintf("hour %02d, window %02d-%02d IST", h, StartHour, EndHour))
@@ -53,6 +54,14 @@ func Evaluate(kind domain.Kind, a domain.Account, l domain.Loan, history []domai
 	add("daily_cap", day < DailyCap, fmt.Sprintf("%d of %d in 24 hours", day, DailyCap))
 	add("weekly_cap", week < WeeklyCap, fmt.Sprintf("%d of %d in 7 days", week, WeeklyCap))
 	return out
+}
+
+// pick keeps each rule's detail true whether it passed or failed.
+func pick(cond bool, yes, no string) string {
+	if cond {
+		return yes
+	}
+	return no
 }
 
 // Blocked returns the first failed rule, or "".
