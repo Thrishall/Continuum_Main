@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Continuum: a proposal</title>
+<meta name="description" content="Continuum: one journey for every loan after disbursal. A working prototype on synthetic data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0f151b;--card:#18212a;--ink:#e8eef4;--mute:#9dabb9;--line:#2b3743;--acc:#4fc3c5;--accink:#08272a;--warn:#f0b45c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:0 18px 60px}section{padding-top:36px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:.3em 0}h2{font-size:24px;margin:0 0 12px}h3{font-size:16px;margin:0 0 4px}
+.rows{margin:12px 0 16px}.rows>div{display:grid;grid-template-columns:190px 1fr;gap:4px 20px;padding:11px 0;border-top:1px solid var(--line)}.rows>div:first-child{border-top:0}
+dt{font-weight:600}dd{margin:0}@media(max-width:560px){.rows>div{grid-template-columns:1fr}}
+.part{font-size:18px;margin:26px 0 6px}main a{color:var(--acc)}
+.mute{color:var(--mute);font-size:14px}.warn{border-left:4px solid var(--warn);padding-left:14px}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<style>nav{position:fixed;top:0;bottom:0;left:0;width:200px;box-sizing:border-box;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:16px 10px;z-index:2}
+nav a{display:block;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}nav a:hover{background:var(--line);color:var(--ink)}nav a.on,nav a.on:hover{background:var(--acc);color:var(--accink)}
+.js main>section{display:none}.js main>section.show{display:block}
+main{margin-left:max(200px,calc(50% - 340px))}#menu{display:none}
+@media(max-width:719px){nav{transform:translateX(-100%);visibility:hidden}nav.open{transform:none;visibility:visible}main{margin-left:auto;padding-top:44px}#menu{display:block;position:fixed;top:10px;left:10px;z-index:3}nav{padding-top:60px}}</style>
+<button id="menu" aria-controls="side" aria-expanded="false">☰ Menu</button>
+<nav id="side"><a href="#home">Overview</a><a href="#problem">Problem and solution</a><a href="#try">Try it</a><a href="#structure">Structure</a><a href="#api">API design</a><a href="#results">Results</a><a href="#business">Business</a><a href="#plan">Pilot plan and status</a><a href="#guide">How it works</a><a href="#code">Code repository</a><a href="#ask">The ask</a></nav>
+<main>
+<section id="home">
+<p class="mute">Proposal by Thrish · December 2026 · Working prototype, synthetic data</p>
+<h1>Continuum: one journey for every loan after disbursal</h1>
+<p>A borrower who has paid, part-paid or raised a dispute shouldn't get the same reminder as someone who missed an EMI. Continuum tracks where each loan stands, picks the next step, checks contact rules and records why.</p>
+<p>I've built a working prototype on synthetic data. Can I have 30 minutes to show you, and to ask if this is worth testing with one lender?</p>
+<dl class="rows">
+<div><dt><a href="#problem">The problem</a></dt><dd>Reminders can go out on stale information. Still to be confirmed with lenders.</dd></div>
+<div><dt><a href="#plan">What's built</a></dt><dd>Backend, reminder and contact rules, dashboard and simulation. No real integrations yet.</dd></div>
+<div><dt><a href="#ask">The ask</a></dt><dd>30 minutes, then a shadow-mode test if the gap is real.</dd></div>
+</dl>
+</section>
+
+<section id="problem">
+<h2>Problem and solution</h2>
+<h3 class="part">The problem</h3>
+<p>When reminders, collections and payments live in separate tools, a lender risks messaging a borrower with stale information.</p>
+<dl class="rows">
+<div><dt>Already paid</dt><dd>A reminder still goes out from an old list.</dd></div>
+<div><dt>Disputing</dt><dd>Follow-up continues while the amount is contested.</dd></div>
+<div><dt>Part paid</dt><dd>The message asks for the full EMI again.</dd></div>
+</dl>
+<p class="mute">This is a hypothesis. I have not yet validated it with lenders.</p>
+
+<h3 class="part">The solution</h3>
+<p>Continuum keeps one up-to-date view of each loan and decides from that.</p>
+<dl class="rows">
+<div><dt>One state per loan</dt><dd>Reminder, overdue, promise to pay, cured, closed.</dd></div>
+<div><dt>Holds first</dt><dd>Disputes and opt-outs override reminders.</dd></div>
+<div><dt>Rules before sending</dt><dd>Contact hours, frequency caps, consent.</dd></div>
+<div><dt>Reminder rules</dt><dd>5 days before the due date by default. An admin can set other days, for all loans or chosen ones.</dd></div>
+<div><dt>Explained decisions</dt><dd>Action, reason, rules checked and outcome.</dd></div>
+</dl>
+</section>
+
+<section id="try">
+<style>ol{list-style:none;padding:0;margin:0}#steps{margin:4px 0 16px}#steps li{padding:9px 0;border-bottom:1px solid var(--line);opacity:.35}#steps li.on{opacity:1}</style>
+<h2>Try it: pick a borrower situation</h2>
+<div class="row" id="cases"></div>
+<ol id="steps" aria-live="polite"></ol>
+<div class="row"><button id="next">Next step</button><button id="all">Show all</button></div>
+<p class="mute">An illustration of the prototype's logic, not a live connection to it.</p>
+</section>
+
+<section id="structure">
+<style>details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:6px}summary{cursor:pointer;font-weight:600}</style>
+<h2>How it is structured</h2>
+<p class="mute">One Go service. Tap a layer.</p>
+<details open><summary>1. Inputs: API and scheduler</summary><p>Loan events arrive over REST with role-based tokens. A scheduler sends due-date reminders by the admin’s rules. Repeated events are not applied twice.</p></details>
+<details><summary>2. Journey engine</summary><p>A state machine moves each loan and picks the treatment. Outdated messages are cancelled.</p></details>
+<details><summary>3. Compliance check</summary><p>Rules run again just before sending. A failed rule blocks the message and names the reason.</p></details>
+<details><summary>4. Storage and outbox</summary><p>Loans, queued messages, events and audit are saved to one JSON file before anything is sent. Failed sends retry.</p></details>
+<details><summary>5. Outputs</summary><p>A mock message channel and a dashboard: overview, loans, reminder rules, collections, compliance, audit.</p></details>
+<details><summary>Code layout</summary><p><code>cmd/server</code>, <code>cmd/simulate</code>, <code>internal/journey</code>, <code>internal/compliance</code>, <code>internal/engine</code>, <code>internal/api</code></p></details>
+</section>
+
+<section id="api">
+<style>.flow{list-style:decimal;padding-left:22px;margin:0 0 18px}.flow li{padding:4px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px}td code{white-space:nowrap}</style>
+<h2>API design</h2>
+<h3>How a request flows</h3>
+<ol class="flow"><li>Client: dashboard or loan system</li><li>HTTP API: bearer token, role check, request ID, input validation</li><li>Engine: duplicate check, state change, save</li><li>Outbox: rules rechecked, then mock channel</li><li>Decision and audit record</li></ol>
+<div class="scroll"><table><tr><th>Endpoint</th><th>Role</th><th>Purpose</th></tr>
+<tr><td><code>GET /</code></td><td>Open</td><td>Dashboard page</td></tr>
+<tr><td><code>GET /healthz</code></td><td>Open</td><td>Service is running</td></tr>
+<tr><td><code>GET /readyz</code></td><td>Open</td><td>State can be saved</td></tr>
+<tr><td><code>GET /state</code></td><td>Viewer</td><td>Portfolio and recent activity</td></tr>
+<tr><td><code>GET /loans/{id}</code></td><td>Viewer</td><td>Loan, decisions, messages, audit</td></tr>
+<tr><td><code>GET /loans/{id}/statement</code></td><td>Viewer</td><td>Plain-text statement</td></tr>
+<tr><td><code>POST /events</code></td><td>Operator</td><td>Apply a loan event</td></tr>
+<tr><td><code>POST /run</code></td><td>Operator</td><td>Run the follow-up cycle for every loan</td></tr>
+<tr><td><code>POST /loans/actions</code></td><td>Operator*</td><td>Run cycle, next day or statement notice on selected loans</td></tr>
+<tr><td><code>POST /rules</code></td><td>Admin</td><td>Create a reminder rule</td></tr>
+<tr><td><code>PUT, DELETE /rules/{id}</code></td><td>Admin</td><td>Change or remove a rule</td></tr>
+<tr><td><code>POST /next-day</code></td><td>Admin</td><td>Advance demo time by a day</td></tr>
+<tr><td><code>POST /statements</code></td><td>Admin</td><td>Send statement notices for every loan</td></tr></table></div>
+<p class="mute">Each higher role can also do what the lower roles can. *Next day and statement notices need Admin.</p>
+<h3>Example event</h3>
+<pre>POST /events
+Authorization: Bearer &lt;operator token&gt;
+
+{"id": "evt-1001", "type": "debit_bounced", "loan_id": "L003"}
+
+202 Accepted
+{"status": "accepted", "state": "early_dpd"}</pre>
+<div class="scroll"><table><tr><th>Response</th><th>Meaning</th></tr>
+<tr><td>200</td><td>Repeated event, ignored</td></tr><tr><td>400</td><td>Invalid input</td></tr><tr><td>401 / 403</td><td>No token, or role not allowed</td></tr><tr><td>404</td><td>Unknown loan or rule</td></tr><tr><td>409</td><td>Conflicting event ID or not allowed in this state</td></tr><tr><td>503</td><td>Could not save; nothing changed</td></tr></table></div>
+</section>
+
+<section id="results">
+<style>.bar{display:grid;grid-template-columns:100px 1fr 52px;gap:8px;align-items:center;margin:8px 0}.track{background:var(--line);border-radius:6px;height:16px}.track div{background:var(--acc);height:16px;border-radius:6px;transition:width .4s}</style>
+<h2>Simulation results</h2>
+<p>500 synthetic loans over 30 days, average of 20 runs.</p>
+<div class="row" id="metrics"></div>
+<div id="bars"></div>
+<p class="warn">Borrower behaviour is assumed and both batch workflows are my own definitions. Recovery was not measured. Continuum also contacted fewer overdue loans, which could lower recovery. Only a controlled pilot can tell.</p>
+<p class="mute">Basic: daily list and message at 10:00. Stronger: basic plus a payment recheck and a cap of 3 a week.</p>
+</section>
+
+<section id="business">
+<h2>Business case (proposed)</h2>
+<dl class="rows">
+<div><dt>Customers</dt><dd>Mid-size NBFCs and digital lenders first, then lenders already using FinBox, then banks.</dd></div>
+<div><dt>Revenue</dt><dd>Monthly fee per active loan plus setup. A top-up fee only if legal review allows.</dd></div>
+<div><dt>Why now</dt><dd>RBI recovery conduct amendments dated 6 August 2026 take effect 1 January 2027. Scope needs legal confirmation.</dd></div>
+</dl>
+<h3 style="margin-top:18px">Existing products</h3>
+<div class="scroll"><table><tr><th>Product</th><th>Ahead of this prototype in</th></tr>
+<tr><td>Credgenics</td><td>Scale, channels, legal and field work</td></tr>
+<tr><td>DPDzero</td><td>Live lender customers, managed collections</td></tr>
+<tr><td>CreditNirvana</td><td>AI agents and voice</td></tr>
+<tr><td>FinBox CollectX</td><td>Real risk signals</td></tr></table></div>
+<p>The difference to test: one state from reminder to re-offer, reusing data already connected at origination. Orchestration alone is not unique. CollectX could supply the risk priority rather than compete.</p>
+<p class="mute">From public pages, not product trials. No pricing has been set.</p>
+</section>
+
+<section id="plan">
+<h2>Pilot plan and status</h2>
+<h3 class="part">Where it stands today</h3>
+<dl class="rows">
+<div><dt>Built</dt><dd>Backend, journey, compliance and reminder rules, actions on one or many loans, dashboard, roles, audit, simulation, automated tests. CI passes on GitHub, including the Docker image build.</dd></div>
+<div><dt>Not yet</dt><dd>Real integrations, database, user accounts, TLS, legal review.</dd></div>
+</dl>
+<h3 class="part">Path to a pilot</h3>
+<div class="scroll"><table><tr><th>When</th><th>Step</th><th>Continue only if</th></tr>
+<tr><td>Days 0–30</td><td>Interview 8–10 collections and servicing people</td><td>Three name the same pain</td></tr>
+<tr><td>Days 31–60</td><td>Find one design partner</td><td>A lender or sponsor agrees</td></tr>
+<tr><td style="white-space:nowrap">Days 61–150</td><td>Shadow mode, then a small pilot with a control group</td><td>Beats control with no contact-rule breaches</td></tr></table></div>
+<p class="mute">Measures: cure rate, cost per rupee collected, messages after payment, complaints.</p>
+</section>
+
+<section id="guide">
+<h2>How it works, and why it matters</h2>
+<p><b>In one line:</b> after a loan is paid out, Continuum decides what should happen next and keeps proof of why.</p>
+<h3>The process</h3>
+<div class="scroll"><table><tr><th>Step</th><th>What happens</th><th>Why it matters</th></tr>
+<tr><td>1. Something happens</td><td>A due date nears, a debit bounces, a payment or dispute arrives</td><td>Action starts from the latest fact</td></tr>
+<tr><td>2. Loan is updated</td><td>Its state changes; outdated messages are cancelled</td><td>Fewer contradictory messages</td></tr>
+<tr><td>3. Next step is chosen</td><td>Reminder, notice, wait, or hand to a person</td><td>Different situations get different treatment</td></tr>
+<tr><td>4. Rules are checked</td><td>Hours, frequency, consent and holds</td><td>Reduces conduct and complaint risk</td></tr>
+<tr><td>5. Result is recorded</td><td>Action, reason and outcome</td><td>Teams can answer audits and complaints</td></tr></table></div>
+<h3 style="margin-top:18px">Why it could matter</h3>
+<dl class="rows">
+<div><dt>For borrowers</dt><dd>Messages that match what they have actually done.</dd></div>
+<div><dt>For lenders</dt><dd>Less wasted outreach and a clear record.</dd></div>
+<div><dt>For the company</dt><dd>A possible recurring product after disbursal, if a pilot proves value.</dd></div>
+</dl>
+</section>
+
+<section id="code">
+<h2>Code repository</h2>
+<p id="repo"><a href="https://github.com/Thrishall/Continuum_Main">github.com/Thrishall/Continuum_Main</a></p>
+</section>
+
+<section id="ask">
+<h2>What I am asking for</h2>
+<p><b>30 minutes with you and a collections lead.</b> I will demo the prototype. Then tell me: is this a real gap, and can we try shadow mode with one lender?</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const REPO="https://github.com/Thrishall/Continuum_Main"; 
+if(REPO){const a=document.createElement("a");a.href=REPO;a.target="_blank";a.rel="noopener";a.textContent="Open the GitHub repository";a.style.color="var(--acc)";$("repo").replaceChildren(a)}
+const side=$("side"),menu=$("menu"),shut=o=>{side.classList.toggle("open",o);menu.setAttribute("aria-expanded",o)};
+menu.onclick=()=>shut(!side.classList.contains("open"));side.onclick=e=>{if(e.target.tagName==="A")shut(false)};
+const view=()=>{const s=[...document.querySelectorAll("main>section")];
+s[0].id="home";const want={"#solution":"#problem","#status":"#plan"}[location.hash]||location.hash,cur=s.find(x=>"#"+x.id===want)||s[0];
+s.forEach(x=>x.classList.toggle("show",x===cur));for(const a of side.children)a.classList.toggle("on",a.hash==="#"+cur.id);scrollTo(0,0)};
+document.documentElement.classList.add("js");addEventListener("hashchange",view);view();
+function pills(box,names,pick){names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute("aria-pressed",x===b));pick(i)};box.append(b)})}
+const CASES=[
+["Due date near",["Event: the EMI is due in 5 days","State: loan moves to due soon","Rule: the loan’s own reminder rule, or the default","Rules: hours, caps and opt-out checked","Record: which rule sent it, and the outcome"]],
+["Missed EMI",["Event: the EMI is not received","State: loan moves to overdue","Action: missed-payment reminder","Rules: hours, caps and opt-out checked","Record: reason and outcome saved"]],
+["Bounced debit",["Event: auto-debit bounces","State: loan moves to overdue","Action: bounce notice, not the normal miss reminder","Rules: checked before sending","Record: reason and outcome saved"]],
+["Part payment",["Event: part of the EMI arrives","State: balance is updated","Action: reminder for the balance only","Rules: checked before sending","Record: reason and outcome saved"]],
+["Dispute",["Event: borrower disputes the amount","Hold: dispute is set on the loan","Action: pending follow-up is cancelled","Next: flagged for a person","Record: visible in the audit trail"]],
+["Full payment",["Event: payment is received","State: an overdue loan moves to cured","Action: pending reminders are cancelled","Message: receipt confirmation","Record: reason and outcome saved"]]];
+let cur=0,shown=1;
+function draw(){$("steps").replaceChildren(...CASES[cur][1].map((t,i)=>{const li=document.createElement("li");li.textContent=(i+1)+". "+t;if(i<shown)li.className="on";return li}));$("next").textContent=shown<5?"Next step":"Start again"}
+pills($("cases"),CASES.map(c=>c[0]),i=>{cur=i;shown=1;draw()});
+$("next").onclick=()=>{shown=shown<5?shown+1:1;draw()};$("all").onclick=()=>{shown=5;draw()};draw();
+const M=[["Messages sent",[1699,872,778]],["After payment",[61,0,0]],["During dispute",[164,88,0]],["Full EMI to part payer",[329,175,0]],["Overdue loans contacted",[193,193,173]]];
+["Basic batch","Stronger batch","Continuum"].forEach(n=>{const d=document.createElement("div");d.className="bar";d.innerHTML="<span></span><div class='track'><div></div></div><b></b>";d.firstChild.textContent=n;$("bars").append(d)});
+function chart(i){const v=M[i][1],max=Math.max(...v);[...$("bars").children].forEach((d,k)=>{d.querySelector(".track div").style.width=(v[k]/max*100)+"%";d.querySelector("b").textContent=v[k].toLocaleString("en-IN")})}
+pills($("metrics"),M.map(m=>m[0]),chart);chart(0);
+</script>
+</body>
+</html>
