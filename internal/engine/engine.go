@@ -21,6 +21,7 @@ import (
 
 var (
 	ErrUnknownLoan = errors.New("unknown loan")
+	ErrUnknownRule = errors.New("unknown reminder rule")
 	ErrDuplicate   = errors.New("duplicate event")
 	ErrConflict    = errors.New("event id already used with different content")
 	ErrInvalid     = errors.New("invalid event")
@@ -28,7 +29,7 @@ var (
 )
 
 const (
-	dueSoon     = 3 * 24 * time.Hour
+	payEarly    = 7 // an EMI can be paid from this many days before it is due
 	topUpAfter  = 6 // on-time payments needed for an offer
 	maxAttempts = 3
 )
@@ -45,6 +46,8 @@ type Engine struct {
 	sender channel.Sender
 	path   string // empty means do not save
 	demo   bool
+	loans  map[string]int // loan id -> position; loans are never reordered
+	accts  map[string]int
 }
 
 func New(d Data, s channel.Sender, path string, o Options) *Engine {
@@ -63,7 +66,17 @@ func New(d Data, s channel.Sender, path string, o Options) *Engine {
 			d.Loans[i].DoNotContact = true
 		}
 	}
-	return &Engine{d: d, sender: s, path: path, demo: o.Demo}
+	e := &Engine{d: d, sender: s, path: path, demo: o.Demo, loans: map[string]int{}, accts: map[string]int{}}
+	for i, l := range d.Loans {
+		e.loans[l.ID] = i
+	}
+	for i, a := range d.Accounts {
+		e.accts[a.ID] = i
+	}
+	if e.d.Rules == nil {
+		e.d.Rules = []domain.ReminderRule{{ID: DefaultRule, Name: "Default reminder", DaysBefore: []int{5}, LoanIDs: []string{}, Enabled: true, CreatedBy: "system", UpdatedAt: e.now()}}
+	}
+	return e
 }
 
 func (e *Engine) now() time.Time {
@@ -71,6 +84,23 @@ func (e *Engine) now() time.Time {
 		return e.d.Now
 	}
 	return time.Now()
+}
+
+// at is the time for one loan, which can be ahead of the shared demo clock.
+func (e *Engine) at(loan string) time.Time {
+	if i, ok := e.loans[loan]; ok && e.demo {
+		return e.now().AddDate(0, 0, e.d.Loans[i].DaysAhead)
+	}
+	return e.now()
+}
+
+// daysLeft counts calendar days in IST until the due date. Negative is overdue.
+func daysLeft(due, now time.Time) int {
+	day := func(t time.Time) time.Time {
+		y, m, d := t.In(compliance.IST).Date()
+		return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+	}
+	return int(day(due).Sub(day(now)).Hours() / 24)
 }
 
 // tx applies fn and saves. On any error the previous data is restored.
@@ -89,25 +119,23 @@ func (e *Engine) tx(fn func() error) error {
 }
 
 func (e *Engine) find(id string) (int, domain.Account, bool) {
-	for i := range e.d.Loans {
-		if e.d.Loans[i].ID != id {
-			continue
-		}
-		for _, a := range e.d.Accounts {
-			if a.ID == e.d.Loans[i].AccountID {
-				return i, a, true
-			}
-		}
+	i, ok := e.loans[id]
+	if !ok {
+		return 0, domain.Account{}, false
 	}
-	return 0, domain.Account{}, false
+	k, ok := e.accts[e.d.Loans[i].AccountID]
+	if !ok {
+		return 0, domain.Account{}, false
+	}
+	return i, e.d.Accounts[k], true
 }
 
 func (e *Engine) log(loan, actor, format string, args ...any) {
-	e.d.Audit = append(e.d.Audit, domain.Audit{At: e.now(), LoanID: loan, Actor: actor, What: fmt.Sprintf(format, args...)})
+	e.d.Audit = append(e.d.Audit, domain.Audit{At: e.at(loan), LoanID: loan, Actor: actor, What: fmt.Sprintf(format, args...)})
 }
 
 func (e *Engine) decide(loan, action, reason, outcome string, rules []domain.Rule) {
-	e.d.Decisions = append(e.d.Decisions, domain.Decision{At: e.now(), LoanID: loan, Action: action, Reason: reason, Outcome: outcome, Rules: rules})
+	e.d.Decisions = append(e.d.Decisions, domain.Decision{At: e.at(loan), LoanID: loan, Action: action, Reason: reason, Outcome: outcome, Rules: rules})
 }
 
 // Handle applies one external event exactly once, then sends what it queued.
@@ -139,7 +167,7 @@ func (e *Engine) Handle(ev domain.Event, actor string) (domain.State, error) {
 	if err != nil {
 		return "", err
 	}
-	e.dispatch()
+	e.dispatch(nil)
 	return state, nil
 }
 
@@ -152,15 +180,26 @@ func (e *Engine) validate(ev domain.Event, l domain.Loan) error {
 	default:
 		return bad("unknown type")
 	}
+	now := e.at(l.ID)
+	left := daysLeft(l.DueDate, now)
+	late := l.State == domain.EarlyDPD || l.State == domain.PTPActive
 	balance := l.EMIPaise - l.PaidPaise
 	switch {
+	case ev.Type == domain.EventMissed && left >= 0:
+		return bad("this EMI is not past its due date yet")
+	case ev.Type == domain.EventBounced && left > 0:
+		return bad("this EMI is not due yet, so no debit can bounce")
+	case (ev.Type == domain.EventPaid || ev.Type == domain.EventPartial) && !late && left > payEarly:
+		return bad(fmt.Sprintf("no EMI is payable yet; the next one opens %d days before %s", payEarly, l.DueDate.In(compliance.IST).Format("2 Jan 2006")))
+	case ev.Type == domain.EventPTPBroken && l.Disputed:
+		return bad("promises are paused while a dispute is open")
 	case ev.Type == domain.EventPartial && (ev.AmountPaise <= 0 || ev.AmountPaise > balance):
 		return bad(fmt.Sprintf("amount_paise must be between 1 and the balance %d", balance))
 	case ev.Type == domain.EventPaid && ev.AmountPaise != 0 && ev.AmountPaise != balance:
 		return bad(fmt.Sprintf("payment_received must equal the balance %d; use partial_payment otherwise", balance))
 	case ev.Type != domain.EventPartial && ev.Type != domain.EventPaid && ev.AmountPaise != 0:
 		return bad("amount_paise is only for payments")
-	case ev.Type == domain.EventPTPCreated && (!ev.PromiseFor.After(e.now()) || ev.PromiseFor.After(e.now().Add(14*24*time.Hour))):
+	case ev.Type == domain.EventPTPCreated && (!ev.PromiseFor.After(now) || ev.PromiseFor.After(now.Add(14*24*time.Hour))):
 		return bad("ptp_created needs a future promise_for within 14 days")
 	}
 	return nil
@@ -190,6 +229,14 @@ func (e *Engine) apply(ev domain.Event, actor string) (domain.State, error) {
 		after.PromiseFor = time.Time{}
 	case domain.EventPartial:
 		after.CollectedPaise += ev.AmountPaise
+	case domain.EventDisputeRaised:
+		after.DisputedAt = e.at(after.ID)
+	case domain.EventDisputeResolved:
+		// The promise was paused, so the borrower gets that time back.
+		if after.State == domain.PTPActive && !after.DisputedAt.IsZero() {
+			after.PromiseFor = after.PromiseFor.Add(e.at(after.ID).Sub(after.DisputedAt))
+		}
+		after.DisputedAt = time.Time{}
 	}
 	if full {
 		if ev.Type == domain.EventPaid {
@@ -237,7 +284,7 @@ func (e *Engine) apply(ev domain.Event, actor string) (domain.State, error) {
 		if !full {
 			text = fmt.Sprintf("Part payment received. Balance: Rs %s.", rupees(after.EMIPaise-after.PaidPaise))
 		}
-		e.queue(after, a, domain.Receipt, "receipt", "receipt|"+ev.ID, text)
+		e.queue(after, a, domain.Receipt, "receipt", "receipt|"+ev.ID, text, "")
 	}
 	return after.State, nil
 }
@@ -254,8 +301,8 @@ func (e *Engine) cancel(why string, match func(domain.Message) bool) {
 }
 
 // queue adds a message once per key. A blocked one is queued again.
-func (e *Engine) queue(l domain.Loan, a domain.Account, kind domain.Kind, action, key, text string) {
-	m := domain.Message{Key: key, LoanID: l.ID, AccountID: a.ID, Kind: kind, Action: action, Text: text, Status: domain.Pending, At: e.now()}
+func (e *Engine) queue(l domain.Loan, a domain.Account, kind domain.Kind, action, key, text, why string) {
+	m := domain.Message{Key: key, LoanID: l.ID, AccountID: a.ID, Kind: kind, Action: action, Text: text, Why: why, Status: domain.Pending, At: e.at(l.ID)}
 	i := slices.IndexFunc(e.d.Messages, func(m domain.Message) bool { return m.Key == key })
 	switch {
 	case i < 0:
@@ -267,10 +314,11 @@ func (e *Engine) queue(l domain.Loan, a domain.Account, kind domain.Kind, action
 }
 
 // dispatch sends due messages, rechecking the rules immediately before each one.
-func (e *Engine) dispatch() {
+// A nil set means every loan.
+func (e *Engine) dispatch(only map[string]bool) {
 	for i := range e.d.Messages {
 		m := e.d.Messages[i]
-		if m.Status != domain.Pending || m.NextAttempt.After(e.now()) {
+		if m.Status != domain.Pending || (only != nil && !only[m.LoanID]) || m.NextAttempt.After(e.at(m.LoanID)) {
 			continue
 		}
 		if err := e.tx(func() error { e.deliver(i); return nil }); err != nil {
@@ -287,14 +335,23 @@ func (e *Engine) deliver(i int) {
 		return
 	}
 	l := e.d.Loans[k]
-	rules := compliance.Evaluate(m.Kind, a, l, e.d.Messages, e.now())
+	now := e.at(l.ID)
+	rules := compliance.Evaluate(m.Kind, a, l, e.d.Messages, now)
 	reason := "allowed by all rules"
-	if (m.Kind == domain.Collection || m.Action == string(journey.DueReminder)) && string(journey.Decide(l)) != m.Action {
+	if m.Why != "" {
+		reason = m.Why + "; " + reason
+	}
+	stale := m.Kind == domain.Collection && string(journey.Decide(l)) != m.Action
+	if m.Kind == domain.Service && m.Action != "statement" {
+		p, ok := e.plan(l) // the due date, the balance or the reminder rule may have changed
+		stale = !ok || p.key != m.Key
+	}
+	if stale {
 		m.Status, m.Note, reason = domain.Cancelled, "no longer applies", "the loan changed after this was queued"
 	} else if why := compliance.Blocked(rules); why != "" {
 		changed := m.Note != why
 		m.Status, m.Note, reason = domain.Blocked, why, "blocked by "+why
-		m.At = e.now()
+		m.At = now
 		e.d.Messages[i] = m
 		if changed {
 			e.decide(l.ID, m.Action, reason, m.Status, rules)
@@ -303,14 +360,17 @@ func (e *Engine) deliver(i int) {
 		return
 	} else {
 		m.Attempts++
-		m.At = e.now()
+		m.At = now
 		if err := e.sender.Send(m.Key, a.Phone, m.Text); err == nil {
 			m.Status, m.Note = domain.Sent, fmt.Sprintf("attempt %d", m.Attempts)
+			if m.Kind == domain.Marketing {
+				e.d.Loans[k].Offered = true
+			}
 		} else if m.Attempts >= maxAttempts {
 			m.Status, m.Note, reason = domain.Failed, err.Error(), "retries used up"
 		} else {
 			m.Status, m.Note, reason = domain.Pending, err.Error(), "will retry"
-			m.NextAttempt = e.now().Add(backoff[m.Attempts-1])
+			m.NextAttempt = now.Add(backoff[m.Attempts-1])
 		}
 	}
 	e.d.Messages[i] = m
@@ -320,21 +380,31 @@ func (e *Engine) deliver(i int) {
 
 func rupees(p int64) string { return fmt.Sprintf("%d.%02d", p/100, p%100) }
 
-// Run is one scheduler cycle: move time-based states, queue contacts, send.
+// Run is one scheduler cycle for every loan.
 func (e *Engine) Run() error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
+	return e.cycle(nil)
+}
+
+// cycle moves time-based states, queues contacts and sends. Nil means every loan.
+func (e *Engine) cycle(only map[string]bool) error {
 	err := e.tx(func() error {
-		now := e.now()
+		current := map[string]string{} // loan -> the message key that applies now
 		for i := range e.d.Loans {
 			l := e.d.Loans[i]
+			if only != nil && !only[l.ID] {
+				continue
+			}
+			now := e.at(l.ID)
+			left := daysLeft(l.DueDate, now)
 			var t domain.EventType
 			switch {
-			case (l.State == domain.Live || l.State == domain.Cured) && l.DueDate.Sub(now) <= dueSoon:
+			case (l.State == domain.Live || l.State == domain.Cured) && left <= e.preDueDays(l.ID):
 				t = domain.EventDueSoon
-			case e.demo && l.State == domain.PreDue && now.After(l.DueDate.Add(24*time.Hour)):
+			case e.demo && l.State == domain.PreDue && left < 0:
 				t = domain.EventMissed // a real system gets this from the loan system
-			case l.State == domain.PTPActive && now.After(l.PromiseFor.Add(24*time.Hour)):
+			case l.State == domain.PTPActive && !l.Disputed && now.After(l.PromiseFor.Add(24*time.Hour)):
 				t = domain.EventPTPBroken
 			}
 			if t != "" {
@@ -343,8 +413,35 @@ func (e *Engine) Run() error {
 				}
 			}
 			k, a, ok := e.find(l.ID)
-			if ok {
-				e.contact(e.d.Loans[k], a)
+			if !ok {
+				continue
+			}
+			l = e.d.Loans[k]
+			current[l.ID] = ""
+			if p, ok := e.plan(l); ok {
+				current[l.ID] = p.key
+				e.queue(l, a, p.kind, p.action, p.key, p.text, p.why)
+			} else {
+				e.offer(l, a)
+			}
+		}
+		// A reminder blocked earlier is out of date once a newer one applies.
+		e.cancel("out of date", func(m domain.Message) bool {
+			key, seen := current[m.LoanID]
+			reminder := m.Kind == domain.Collection || (m.Kind == domain.Service && m.Action != "statement")
+			return seen && m.Status == domain.Blocked && reminder && m.Key != key
+		})
+		// A blocked statement notice gets another try, but never uses up the
+		// day's message while a repayment reminder is waiting to go out.
+		waiting := map[string]bool{}
+		for _, m := range e.d.Messages {
+			if m.Status == domain.Pending && m.Key == current[m.LoanID] {
+				waiting[m.LoanID] = true
+			}
+		}
+		for i, m := range e.d.Messages {
+			if _, seen := current[m.LoanID]; seen && !waiting[m.LoanID] && m.Status == domain.Blocked && m.Action == "statement" {
+				e.d.Messages[i].Status = domain.Pending
 			}
 		}
 		return nil
@@ -352,38 +449,46 @@ func (e *Engine) Run() error {
 	if err != nil {
 		return err
 	}
-	e.dispatch()
+	e.dispatch(only)
 	return nil
 }
 
-func (e *Engine) contact(l domain.Loan, a domain.Account) {
+type contact struct {
+	kind                   domain.Kind
+	action, key, text, why string
+}
+
+// plan is the reminder that applies to a loan right now, if any.
+func (e *Engine) plan(l domain.Loan) (contact, bool) {
 	amt := rupees(l.EMIPaise - l.PaidPaise)
 	due := l.DueDate.In(compliance.IST).Format("2 Jan 2006")
 	t := journey.Decide(l)
-	kind, text := domain.Collection, ""
+	c := contact{kind: domain.Collection, action: string(t)}
 	switch t {
 	case journey.DueReminder:
-		kind, text = domain.Service, fmt.Sprintf("Your EMI of Rs %s is due on %s.", amt, due)
+		c.text = fmt.Sprintf("Your EMI of Rs %s is due on %s.", amt, due)
 	case journey.MissedReminder:
-		text = fmt.Sprintf("Your EMI of Rs %s due on %s is unpaid. Pay, or tell us when you can.", amt, due)
+		c.text = fmt.Sprintf("Your EMI of Rs %s due on %s is unpaid. Pay, or tell us when you can.", amt, due)
 	case journey.BounceNotice:
-		text = fmt.Sprintf("Your auto-debit of Rs %s did not go through. Please check your account or pay another way.", amt)
+		c.text = fmt.Sprintf("Your auto-debit of Rs %s did not go through. Please check your account or pay another way.", amt)
 	case journey.BalanceReminder:
-		text = fmt.Sprintf("Thank you for your part payment. Rs %s remains for the %s EMI.", amt, due)
-		if l.State == domain.PreDue {
-			kind = domain.Service
+		c.text = fmt.Sprintf("Thank you for your part payment. Rs %s remains for the %s EMI.", amt, due)
+	default:
+		return contact{}, false
+	}
+	// Overdue: at most one per loan per day. Before the due date: once per rule day.
+	period := e.at(l.ID).In(compliance.IST).Format(time.DateOnly)
+	if l.State == domain.PreDue {
+		r, days, ok := e.reminder(l)
+		if !ok {
+			return contact{}, false
 		}
+		c.kind = domain.Service
+		c.why = r.Name + ": " + describe(days)
+		period = fmt.Sprintf("%s|%dd", l.DueDate.In(compliance.IST).Format(time.DateOnly), days)
 	}
-	if text == "" {
-		e.offer(l, a)
-		return
-	}
-	// Overdue messages: at most one per loan per day. Pre-due: once per EMI.
-	period := e.now().In(compliance.IST).Format(time.DateOnly)
-	if kind == domain.Service {
-		period = l.DueDate.Format(time.DateOnly)
-	}
-	e.queue(l, a, kind, string(t), fmt.Sprintf("%s|%s|%s", l.ID, t, period), text)
+	c.key = fmt.Sprintf("%s|%s|%s", l.ID, t, period)
+	return c, true
 }
 
 // offer invites good payers to check eligibility. It never promises a loan.
@@ -400,10 +505,7 @@ func (e *Engine) offer(l domain.Loan, a domain.Account) {
 	default:
 		return
 	}
-	e.queue(l, a, domain.Marketing, "offer", key, text)
-	if k, _, ok := e.find(l.ID); ok {
-		e.d.Loans[k].Offered = true
-	}
+	e.queue(l, a, domain.Marketing, "offer", key, text, "")
 }
 
 // Advance moves the demo clock and runs a cycle.
@@ -418,28 +520,6 @@ func (e *Engine) Advance(d time.Duration) error {
 		return err
 	}
 	return e.Run()
-}
-
-// Statements queues this year's statement notice once per loan.
-func (e *Engine) Statements() (int, error) {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	n := 0
-	err := e.tx(func() error {
-		for _, l := range e.d.Loans {
-			if _, a, ok := e.find(l.ID); ok {
-				before := len(e.d.Messages)
-				e.queue(l, a, domain.Service, "statement", fmt.Sprintf("statement|%s|%d", l.ID, e.now().Year()), "Your loan statement is ready.")
-				n += len(e.d.Messages) - before
-			}
-		}
-		return nil
-	})
-	if err != nil {
-		return 0, err
-	}
-	e.dispatch()
-	return n, nil
 }
 
 // SetClock moves the demo clock without running a cycle, for simulations.

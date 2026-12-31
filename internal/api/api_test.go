@@ -65,6 +65,20 @@ func TestIntegration(t *testing.T) {
 		{"detail", "GET", "/loans/L1", tok.Viewer, "", 200},
 		{"run", "POST", "/run", tok.Operator, "", 200},
 		{"admin statements", "POST", "/statements", tok.Admin, "", 200},
+		{"run one loan", "POST", "/loans/actions", tok.Operator, `{"action":"run","loan_ids":["L1"]}`, 200},
+		{"nothing selected", "POST", "/loans/actions", tok.Admin, `{"action":"run","loan_ids":[]}`, 400},
+		{"unknown action", "POST", "/loans/actions", tok.Admin, `{"action":"x","loan_ids":["L1"]}`, 400},
+		{"unknown selected loan", "POST", "/loans/actions", tok.Admin, `{"action":"run","loan_ids":["X"]}`, 404},
+		{"viewer cannot run", "POST", "/loans/actions", tok.Viewer, `{"action":"run","loan_ids":["L1"]}`, 403},
+		{"operator cannot move one loan", "POST", "/loans/actions", tok.Operator, `{"action":"next_day","loan_ids":["L1"]}`, 403},
+		{"operator cannot send a statement", "POST", "/loans/actions", tok.Operator, `{"action":"statement","loan_ids":["L1"]}`, 403},
+		{"operator cannot add a rule", "POST", "/rules", tok.Operator, `{"name":"a","days_before":[5],"enabled":true}`, 403},
+		{"admin adds a rule", "POST", "/rules", tok.Admin, `{"name":"a","days_before":[5],"loan_ids":["L1"],"enabled":true}`, 201},
+		{"bad rule", "POST", "/rules", tok.Admin, `{"name":"a","days_before":[99],"enabled":true}`, 400},
+		{"edit the default", "PUT", "/rules/default", tok.Admin, `{"name":"Default","days_before":[4],"enabled":true}`, 200},
+		{"edit a missing rule", "PUT", "/rules/x", tok.Admin, `{"name":"a","days_before":[4],"enabled":true}`, 404},
+		{"default cannot be deleted", "DELETE", "/rules/default", tok.Admin, "", 400},
+		{"script is served", "GET", "/app.js", "", "", 200},
 	}
 	for _, c := range cases {
 		if got, _ := call(t, s.URL, c.method, c.path, c.token, c.body); got != c.want {

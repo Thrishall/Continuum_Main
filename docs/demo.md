@@ -1,15 +1,15 @@
 # Five-minute demo
-Start fresh (delete data/state.json), then sign in with the admin token.
+Start fresh (stop the server and move data/state.json away, or start a new container), then sign in with the admin token.
+The demo date starts at 30 Dec 2026.
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Portfolio screen | One view of every loan after disbursal. All data is synthetic. |
-| 0:40 | Run cycle | Overdue loans get contacted; each message passes the rules first. |
-| 1:20 | Loan L001 > debit_bounced | A bounce gets different wording from a miss. |
-| 2:00 | Loan L004 > dispute_raised; Collections screen | A dispute stops follow-up and asks for a person. |
-| 2:40 | Loan L009 > payment_received; show its decisions | Payment cancels anything outdated and confirms receipt. |
-| 3:20 | Compliance screen; Run cycle again | Blocked messages show the exact rule. |
-| 4:00 | docs/simulation.md | Fewer wrong messages under stated assumptions. Recovery is not measured. |
-| 4:40 | Close | Ask for 30 minutes with a collections lead and a shadow-mode pilot. |
-
-Rehearse once: a mock failure can show as "will retry", which is a chance to show retries.
+| 0:00 | Overview | One journey for every loan after disbursal. All data is synthetic. |
+| 0:30 | Run cycle | Each message passes the contact rules first. Some sends fail on purpose, to show retries. |
+| 1:00 | Reminder rules > New rule: 7, 3 and 1 days, choose L006 | An admin sets when to remind, for all loans or chosen ones. |
+| 1:50 | Loan L006 > Next day, once | It is 7 days from due, so the new rule sends. Open "rules checked" to see why. |
+| 2:30 | Loan L003 > Raise dispute, then Run cycle | A dispute stops follow-up. The loan appears under Collections > Needs a person. |
+| 3:10 | Loan L008 > Record full payment | The follow-up ends and a receipt is sent. |
+| 3:40 | Loans > tick several > Next day | Act on one loan or many. Each result says what happened and why. |
+| 4:10 | Compliance | Blocked messages show the exact rule. |
+| 4:30 | docs/simulation.md, then close | Fewer wrong messages under stated assumptions; recovery is not measured. Ask for 30 minutes with a collections lead. |

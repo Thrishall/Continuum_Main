@@ -69,6 +69,9 @@ func Apply(l domain.Loan, e domain.Event) (domain.Loan, error) {
 		if l.State == domain.Closed {
 			return l, fmt.Errorf("%w: %s in %s", ErrInvalidTransition, e.Type, l.State)
 		}
+		if raised := e.Type == domain.EventDisputeRaised; raised == l.Disputed {
+			return l, fmt.Errorf("%w: a dispute is %s", ErrInvalidTransition, map[bool]string{true: "already open", false: "not open"}[raised])
+		}
 		l.Disputed = e.Type == domain.EventDisputeRaised
 		return l, nil
 	}
