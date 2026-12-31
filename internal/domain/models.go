@@ -49,6 +49,9 @@ type Loan struct {
 	PromiseFor    time.Time `json:"promise_for,omitzero"`
 	BrokenPTPs    int       `json:"broken_promises,omitempty"`
 	Offered       bool      `json:"offered,omitempty"`
+	DisputedAt    time.Time `json:"disputed_at,omitzero"`
+	// DaysAhead moves this loan's demo date ahead of the shared demo clock.
+	DaysAhead int `json:"days_ahead,omitempty"`
 	// CollectedPaise is everything received on this loan in the system.
 	CollectedPaise int64 `json:"collected_paise,omitempty"`
 }
@@ -111,6 +114,19 @@ type Message struct {
 	Attempts    int       `json:"attempts"`
 	NextAttempt time.Time `json:"next_attempt,omitzero"`
 	At          time.Time `json:"at"`
+	Why         string    `json:"why,omitempty"` // the reminder rule that queued it
+}
+
+// ReminderRule says how many days before the due date to remind a borrower.
+// A rule with loan IDs replaces the all-loans rules for those loans.
+type ReminderRule struct {
+	ID         string    `json:"id"`
+	Name       string    `json:"name"`
+	DaysBefore []int     `json:"days_before"` // largest first; 0 is the due date
+	LoanIDs    []string  `json:"loan_ids"`    // empty means every loan
+	Enabled    bool      `json:"enabled"`
+	CreatedBy  string    `json:"created_by"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 // Rule is one check and its result.

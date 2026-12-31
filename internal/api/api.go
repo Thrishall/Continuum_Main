@@ -4,7 +4,7 @@ package api
 import (
 	"crypto/rand"
 	"crypto/subtle"
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"errors"
 	"io"
@@ -18,8 +18,8 @@ import (
 	"continuum/internal/journey"
 )
 
-//go:embed index.html
-var page []byte
+//go:embed web
+var web embed.FS
 
 type role int
 
@@ -65,10 +65,9 @@ func New(e *engine.Engine, tokens Tokens) http.Handler {
 		}
 	}
 
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = w.Write(page)
-	})
+	for path, file := range map[string]string{"/{$}": "web/index.html", "/app.css": "web/app.css", "/app.js": "web/app.js"} {
+		mux.HandleFunc("GET "+path, func(w http.ResponseWriter, r *http.Request) { http.ServeFileFS(w, r, web, file) })
+	}
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		reply(w, http.StatusOK, msg("status", "ok"))
 	})
@@ -105,10 +104,7 @@ func New(e *engine.Engine, tokens Tokens) http.Handler {
 	}))
 	mux.HandleFunc("POST /events", need(operator, func(w http.ResponseWriter, r *http.Request, actor string) {
 		var ev domain.Event
-		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16))
-		dec.DisallowUnknownFields()
-		if err := dec.Decode(&ev); err != nil || dec.Decode(&struct{}{}) != io.EOF {
-			reply(w, http.StatusBadRequest, msg("error", "body must be one JSON event with known fields"))
+		if !decode(w, r, &ev) {
 			return
 		}
 		state, err := e.Handle(ev, actor)
@@ -121,19 +117,82 @@ func New(e *engine.Engine, tokens Tokens) http.Handler {
 			reply(w, http.StatusAccepted, map[string]string{"status": "accepted", "state": string(state)})
 		}
 	}))
-	act := func(path string, min role, fn func() error) {
-		mux.HandleFunc("POST "+path, need(min, func(w http.ResponseWriter, _ *http.Request, _ string) {
-			if err := fn(); err != nil {
+	run := func(w http.ResponseWriter, action string, ids []string, actor string) {
+		res, err := e.Act(action, ids, actor)
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		sum := map[string]int{}
+		for _, r := range res {
+			sum[r.Outcome]++
+		}
+		reply(w, http.StatusOK, map[string]any{"status": "ok", "summary": sum, "results": res})
+	}
+	actions := map[string]role{engine.ActRun: operator, engine.ActNextDay: admin, engine.ActStatement: admin}
+	for path, action := range map[string]string{"/run": engine.ActRun, "/next-day": engine.ActNextDay, "/statements": engine.ActStatement} {
+		mux.HandleFunc("POST "+path, need(actions[action], func(w http.ResponseWriter, _ *http.Request, actor string) {
+			run(w, action, nil, actor)
+		}))
+	}
+	// One or more selected loans.
+	mux.HandleFunc("POST /loans/actions", need(operator, func(w http.ResponseWriter, r *http.Request, actor string) {
+		var in struct {
+			Action  string   `json:"action"`
+			LoanIDs []string `json:"loan_ids"`
+		}
+		if !decode(w, r, &in) {
+			return
+		}
+		if min, ok := actions[in.Action]; ok && tokens.role(r) < min {
+			reply(w, http.StatusForbidden, msg("error", "your role cannot do this"))
+			return
+		}
+		if len(in.LoanIDs) == 0 { // never treat an empty selection as every loan
+			reply(w, http.StatusBadRequest, msg("error", "select at least one loan"))
+			return
+		}
+		run(w, in.Action, in.LoanIDs, actor)
+	}))
+	saveRule := func(code int) handler {
+		return func(w http.ResponseWriter, r *http.Request, actor string) {
+			var in struct {
+				Name       string   `json:"name"`
+				DaysBefore []int    `json:"days_before"`
+				LoanIDs    []string `json:"loan_ids"`
+				Enabled    bool     `json:"enabled"`
+			}
+			if !decode(w, r, &in) {
+				return
+			}
+			rule, err := e.SaveRule(r.PathValue("id"), domain.ReminderRule{Name: in.Name, DaysBefore: in.DaysBefore, LoanIDs: in.LoanIDs, Enabled: in.Enabled}, actor)
+			if err != nil {
 				fail(w, err)
 				return
 			}
-			reply(w, http.StatusOK, msg("status", "ok"))
-		}))
+			reply(w, code, rule)
+		}
 	}
-	act("/run", operator, e.Run)
-	act("/next-day", admin, func() error { return e.Advance(24 * time.Hour) })
-	act("/statements", admin, func() error { _, err := e.Statements(); return err })
+	mux.HandleFunc("POST /rules", need(admin, saveRule(http.StatusCreated)))
+	mux.HandleFunc("PUT /rules/{id}", need(admin, saveRule(http.StatusOK)))
+	mux.HandleFunc("DELETE /rules/{id}", need(admin, func(w http.ResponseWriter, r *http.Request, actor string) {
+		if err := e.DeleteRule(r.PathValue("id"), actor); err != nil {
+			fail(w, err)
+			return
+		}
+		reply(w, http.StatusOK, msg("status", "deleted"))
+	}))
 	return wrap(mux)
+}
+
+func decode(w http.ResponseWriter, r *http.Request, v any) bool {
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(v); err != nil || dec.Decode(&struct{}{}) != io.EOF {
+		reply(w, http.StatusBadRequest, msg("error", "body must be one JSON object with known fields"))
+		return false
+	}
+	return true
 }
 
 type recorder struct {
@@ -151,7 +210,7 @@ func wrap(h http.Handler) http.Handler {
 		hd.Set("X-Request-ID", id)
 		hd.Set("X-Content-Type-Options", "nosniff")
 		hd.Set("Cache-Control", "no-store")
-		hd.Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'")
+		hd.Set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 		rec := &recorder{w, http.StatusOK}
 		h.ServeHTTP(rec, r)
 		slog.Info("request", "id", id, "method", r.Method, "path", r.URL.Path, "status", rec.code, "ms", time.Since(start).Milliseconds())
@@ -163,7 +222,7 @@ func msg(k, v string) map[string]string { return map[string]string{k: v} }
 func fail(w http.ResponseWriter, err error) {
 	code, text := http.StatusInternalServerError, "internal error"
 	switch {
-	case errors.Is(err, engine.ErrUnknownLoan):
+	case errors.Is(err, engine.ErrUnknownLoan), errors.Is(err, engine.ErrUnknownRule):
 		code = http.StatusNotFound
 	case errors.Is(err, journey.ErrInvalidTransition), errors.Is(err, engine.ErrConflict):
 		code = http.StatusConflict

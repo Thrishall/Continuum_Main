@@ -4,6 +4,7 @@ package config
 import (
 	"fmt"
 	"os"
+	"strconv"
 	"time"
 )
 
@@ -23,9 +24,11 @@ func Load() (Config, error) {
 		ViewerToken:   os.Getenv("VIEWER_TOKEN"),
 		OperatorToken: os.Getenv("OPERATOR_TOKEN"),
 		AdminToken:    os.Getenv("ADMIN_TOKEN"),
-		Demo:          env("DEMO", "true") == "true",
 	}
 	var err error
+	if c.Demo, err = strconv.ParseBool(env("DEMO", "true")); err != nil {
+		return c, fmt.Errorf("DEMO must be true or false")
+	}
 	// In demo mode the clock is manual, so the scheduler is off unless asked for.
 	def := "1m"
 	if c.Demo {
@@ -33,6 +36,9 @@ func Load() (Config, error) {
 	}
 	if c.Interval, err = time.ParseDuration(env("SCHEDULE_EVERY", def)); err != nil {
 		return c, fmt.Errorf("SCHEDULE_EVERY: %w", err)
+	}
+	if c.Interval < 0 {
+		return c, fmt.Errorf("SCHEDULE_EVERY cannot be negative")
 	}
 	seen := map[string]bool{}
 	for _, t := range []string{c.ViewerToken, c.OperatorToken, c.AdminToken} {

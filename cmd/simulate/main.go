@@ -101,6 +101,37 @@ func basic(w []borrower) []send {
 	return out
 }
 
+// stronger is a tougher baseline: it also rechecks payment just before sending
+// and sends at most three messages to a loan in any seven days.
+func stronger(w []borrower) []send {
+	paidAt := map[string]time.Time{}
+	for _, b := range w {
+		for _, e := range b.events {
+			if e.Type == domain.EventPaid {
+				paidAt[b.loan.ID] = e.At
+			}
+		}
+	}
+	sent := map[string][]time.Time{}
+	var out []send
+	for _, s := range basic(w) {
+		if at, ok := paidAt[s.loan]; ok && !at.After(s.at) {
+			continue
+		}
+		recent := 0
+		for _, t := range sent[s.loan] {
+			if s.at.Sub(t) < 7*24*time.Hour {
+				recent++
+			}
+		}
+		if recent < 3 {
+			sent[s.loan] = append(sent[s.loan], s.at)
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
 func continuum(w []borrower) ([]send, error) {
 	d := engine.Data{Now: day0}
 	var events []domain.Event
@@ -183,12 +214,7 @@ func measure(w []borrower, sends []send) result {
 					continue
 				}
 				settled = settled || e.Type == domain.EventPaid
-				switch e.Type {
-				case domain.EventDisputeRaised:
-					disputed = true
-				case domain.EventDisputeResolved:
-					disputed = false
-				}
+				disputed = disputed || e.Type == domain.EventDisputeRaised
 				partial = partial || e.Type == domain.EventPartial
 			}
 			if settled {
@@ -218,42 +244,70 @@ func measure(w []borrower, sends []send) result {
 	return r
 }
 
-func report(out io.Writer, n int, seed uint64) error {
+// compare runs all three workflows on one synthetic world.
+func compare(n int, seed uint64) ([3]result, error) {
 	w := world(n, seed)
 	c, err := continuum(w)
 	if err != nil {
-		return err
+		return [3]result{}, err
 	}
-	a, b := measure(w, basic(w)), measure(w, c)
+	return [3]result{measure(w, basic(w)), measure(w, stronger(w)), measure(w, c)}, nil
+}
+
+var rows = []struct {
+	name string
+	get  func(result) int
+}{
+	{"Messages sent", func(r result) int { return r.total }},
+	{"Sent after the borrower had paid", func(r result) int { return r.afterPaid }},
+	{"Sent during an open dispute", func(r result) int { return r.inDispute }},
+	{"Full-EMI wording to a part payer", func(r result) int { return r.fullToPartial }},
+	{"Sent to opted-out borrowers", func(r result) int { return r.optedOut }},
+	{"Sent outside 08:00-19:00", func(r result) int { return r.outsideHours }},
+	{"Most messages to one loan in 7 days", func(r result) int { return r.maxWeek }},
+	{"Overdue loans contacted", func(r result) int { return r.reached }},
+	{"Never-paid loans contacted", func(r result) int { return r.unpaidReached }},
+	{"Never-paid loans in total", func(r result) int { return r.unpaid }},
+}
+
+// report prints the average and range of each measure over several seeds.
+func report(out io.Writer, n int, seed uint64, runs int) error {
+	var all [][3]result
+	for i := range runs {
+		r, err := compare(n, seed+uint64(i))
+		if err != nil {
+			return err
+		}
+		all = append(all, r)
+	}
 	fmt.Fprintf(out, `# Simulation report
 
-%d synthetic loans, %d days, seed %d. Regenerate: go run ./cmd/simulate -n %d -seed %d
+%d synthetic loans, %d days, %d runs (seeds %d to %d). Each cell is the average, with the lowest and highest run.
+Regenerate: go run ./cmd/simulate -n %d -seed %d -runs %d
 
-| Overdue follow-up measure | Basic batch | Continuum |
-|---|---|---|
-`, n, days, seed, n, seed)
-	for _, row := range []struct {
-		name string
-		x, y int
-	}{
-		{"Messages sent", a.total, b.total},
-		{"Sent after the borrower had paid", a.afterPaid, b.afterPaid},
-		{"Sent during an open dispute", a.inDispute, b.inDispute},
-		{"Full-EMI wording to a part payer", a.fullToPartial, b.fullToPartial},
-		{"Sent to opted-out borrowers", a.optedOut, b.optedOut},
-		{"Sent outside 08:00-19:00", a.outsideHours, b.outsideHours},
-		{"Most messages to one loan in 7 days", a.maxWeek, b.maxWeek},
-		{"Overdue loans contacted", a.reached, b.reached},
-		{fmt.Sprintf("Never-paid loans contacted (of %d / %d)", a.unpaid, b.unpaid), a.unpaidReached, b.unpaidReached},
-	} {
-		fmt.Fprintf(out, "| %s | %d | %d |\n", row.name, row.x, row.y)
+| Overdue follow-up measure | Basic batch | Stronger batch | Continuum |
+|---|---|---|---|
+`, n, days, runs, seed, seed+uint64(runs)-1, n, seed, runs)
+	for _, row := range rows {
+		fmt.Fprintf(out, "| %s |", row.name)
+		for w := range 3 {
+			sum, low, high := 0, row.get(all[0][w]), row.get(all[0][w])
+			for _, r := range all {
+				v := row.get(r[w])
+				sum, low, high = sum+v, min(low, v), max(high, v)
+			}
+			fmt.Fprintf(out, " %.0f (%d-%d) |", float64(sum)/float64(len(all)), low, high)
+		}
+		fmt.Fprintln(out)
 	}
 	fmt.Fprint(out, `
 ## How to read this
-- Both workflows see the same borrower events. Behaviour shares are assumptions in cmd/simulate.
-- The basic workflow is our definition: a midnight overdue list, one daily message at 10:00,
-  opt-outs honoured, no dispute or part-payment handling, no frequency cap.
-- The differences follow from those design choices. They show the rules work, not market results.
+- All workflows see the same borrower events. Behaviour shares are assumptions in cmd/simulate.
+- Basic batch: midnight overdue list, one daily message at 10:00, opt-outs honoured.
+- Stronger batch: basic, plus a payment recheck before sending and a cap of 3 messages in 7 days.
+- Both baselines are our own definitions, not any lender's or vendor's process.
+- A borrower who pays in the same minute as the 10:00 send counts as "after paid".
+- The differences follow from design choices. They show the rules work, not market results.
 - Recovery is NOT measured: borrowers behave the same whatever they receive.
 - Fewer messages could recover less. Only a controlled live pilot can tell.
 `)
@@ -263,12 +317,17 @@ func report(out io.Writer, n int, seed uint64) error {
 func main() {
 	n := flag.Int("n", 500, "number of loans (at least 100)")
 	seed := flag.Uint64("seed", 1, "random seed")
+	runs := flag.Int("runs", 20, "number of seeds to average")
 	flag.Parse()
+	if *runs < 1 {
+		fmt.Fprintln(os.Stderr, "use at least 1 run")
+		os.Exit(2)
+	}
 	if *n < 100 {
 		fmt.Fprintln(os.Stderr, "use at least 100 loans")
 		os.Exit(2)
 	}
-	if err := report(os.Stdout, *n, *seed); err != nil {
+	if err := report(os.Stdout, *n, *seed, *runs); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

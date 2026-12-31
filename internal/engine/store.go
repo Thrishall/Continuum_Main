@@ -22,6 +22,8 @@ type Data struct {
 	Audit     []domain.Audit    `json:"audit"`
 	Events    map[string]string `json:"events"` // event id -> content hash
 	Now       time.Time         `json:"now"`    // used by the demo clock only
+	// Rules is nil only in seed files and in state saved before rules existed.
+	Rules []domain.ReminderRule `json:"rules"`
 }
 
 func (d Data) clone() Data {
@@ -31,10 +33,14 @@ func (d Data) clone() Data {
 	d.Decisions = slices.Clip(d.Decisions) // append-only
 	d.Audit = slices.Clip(d.Audit)         // append-only
 	d.Events = maps.Clone(d.Events)
+	d.Rules = slices.Clone(d.Rules) // a rule is replaced whole, never changed in place
 	return d
 }
 
 func (d Data) validate() error {
+	if len(d.Loans) == 0 {
+		return errors.New("invalid data: no loans")
+	}
 	accounts := map[string]bool{}
 	for _, a := range d.Accounts {
 		accounts[a.ID] = true
