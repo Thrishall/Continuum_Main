@@ -30,7 +30,7 @@ nav a{display:block;color:var(--mute);text-decoration:none;font-size:14px;paddin
 main{margin-left:max(200px,calc(50% - 340px))}#menu{display:none}
 @media(max-width:719px){nav{transform:translateX(-100%);visibility:hidden}nav.open{transform:none;visibility:visible}main{margin-left:auto;padding-top:44px}#menu{display:block;position:fixed;top:10px;left:10px;z-index:3}nav{padding-top:60px}}</style>
 <button id="menu" aria-controls="side" aria-expanded="false">☰ Menu</button>
-<nav id="side"><a href="#home">Overview</a><a href="#problem">Problem and solution</a><a href="#try">Try it</a><a href="#structure">Structure</a><a href="#api">API design</a><a href="#results">Results</a><a href="#business">Business</a><a href="#plan">Pilot plan and status</a><a href="#guide">How it works</a><a href="#code">Code repository</a><a href="#ask">The ask</a></nav>
+<nav id="side"><a href="#home">Overview</a><a href="#problem">Problem and solution</a><a href="#try">Try it</a><a href="#structure">Structure</a><a href="#api">API design</a><a href="#results">Results</a><a href="#business">Business</a><a href="#plan">Pilot plan and status</a><a href="#integrations">Future integrations</a><a href="#guide">How it works</a><a href="#code">Code repository</a><a href="#ask">The ask</a></nav>
 <main>
 <section id="home">
 <p class="mute">Proposal by Thrish · December 2026 · Working prototype, synthetic data</p>
@@ -151,7 +151,7 @@ Authorization: Bearer &lt;operator token&gt;
 <h3 class="part">Where it stands today</h3>
 <dl class="rows">
 <div><dt>Built</dt><dd>Backend, journey, compliance and reminder rules, actions on one or many loans, dashboard, roles, audit, simulation, automated tests. CI passes on GitHub, including the Docker image build.</dd></div>
-<div><dt>Not yet</dt><dd>Real integrations, database, user accounts, TLS, legal review.</dd></div>
+<div><dt>Not yet</dt><dd>Real integrations (<a href="#integrations">see the plan</a>), database, user accounts, TLS, legal review.</dd></div>
 </dl>
 <h3 class="part">Path to a pilot</h3>
 <div class="scroll"><table><tr><th>When</th><th>Step</th><th>Continue only if</th></tr>
@@ -159,6 +159,27 @@ Authorization: Bearer &lt;operator token&gt;
 <tr><td>Days 31–60</td><td>Find one design partner</td><td>A lender or sponsor agrees</td></tr>
 <tr><td style="white-space:nowrap">Days 61–150</td><td>Shadow mode, then a small pilot with a control group</td><td>Beats control with no contact-rule breaches</td></tr></table></div>
 <p class="mute">Measures: cure rate, cost per rupee collected, messages after payment, complaints.</p>
+</section>
+
+<section id="integrations">
+<h2>Future integrations</h2>
+<p>None of these is connected yet. Today the prototype runs on synthetic data and simulates sending. This is the order I would connect them in.</p>
+<h3 class="part">First: enough for shadow mode</h3>
+<p>Continuum reads real events and records what it would have sent. Nothing reaches a borrower.</p>
+<div class="scroll"><table><tr><th>Connect to</th><th>What it brings</th><th>What exists today</th></tr>
+<tr><td>Loan management system</td><td>Loans, due dates, balances and closures</td><td>120 made-up loans in a file</td></tr>
+<tr><td>Payments and autopay (UPI AutoPay, NACH)</td><td>Payments received and debits that bounced</td><td>An events API that already accepts both</td></tr></table></div>
+<h3 class="part">Next: needed for a small live pilot</h3>
+<div class="scroll"><table><tr><th>Connect to</th><th>What it brings</th><th>What exists today</th></tr>
+<tr><td>SMS, WhatsApp and email providers</td><td>Real messages and delivery status, using approved templates</td><td>A simulated channel behind one replaceable interface</td></tr>
+<tr><td>Consent and opt-out records</td><td>The lender’s own record of who may be contacted</td><td>Flags on each loan and borrower</td></tr>
+<tr><td>Ticketing or calling tools</td><td>Disputes and other cases assigned to a person</td><td>A “Needs a person” list</td></tr></table></div>
+<h3 class="part">Later: if the pilot works</h3>
+<div class="scroll"><table><tr><th>Connect to</th><th>What it brings</th><th>What exists today</th></tr>
+<tr><td>Risk signals, such as FinBox CollectX</td><td>Which overdue loans to handle first</td><td>Every overdue loan is treated alike</td></tr>
+<tr><td>Loan offers at origination</td><td>Top-up or new-loan offers for good payers, with consent</td><td>A simulated invitation only</td></tr>
+<tr><td>Document storage</td><td>Loan statements the borrower can download</td><td>A text statement and a notice</td></tr></table></div>
+<p class="warn">A live pilot also needs a database, individual user logins, encryption in transit, and a legal and security review. The list and its order are my proposal. A lender’s systems would decide the details.</p>
 </section>
 
 <section id="guide">
